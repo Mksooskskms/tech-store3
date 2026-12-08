@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الطلب | TechStore</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-bolt"></i> TechStore
+            </a>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-btn" title="تبديل الوضع" type="button">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div id="userArea" class="user-area"></div>
+                <a href="index.html" class="login-link">
+                    <i class="fa-solid fa-arrow-right"></i> متابعة التسوق
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container checkout-grid">
+        <section class="checkout-box">
+            <h2>بيانات الشحن والدفع</h2>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="custName">الاسم الكامل</label>
+                    <input type="text" id="custName" placeholder="اكتب اسم المستلم" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="custPhone">رقم الموبايل</label>
+                    <input type="tel" id="custPhone" placeholder="01xxxxxxxxx" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="custCity">المدينة / المحافظة</label>
+                    <input type="text" id="custCity" placeholder="مثال: المنصورة" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="custAddress">العنوان بالتفصيل</label>
+                    <input type="text" id="custAddress" placeholder="الشارع، رقم المبنى، علامة مميزة" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">طريقة الدفع</label>
+                    <select id="paymentMethod">
+                        <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+                        <option value="بطاقة بنكية">بطاقة بنكية</option>
+                        <option value="محفظة إلكترونية">محفظة إلكترونية</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="checkout-btn" style="padding: 13px; font-size: 1rem;">
+                    تأكيد الطلب الآن
+                </button>
+            </form>
+        </section>
+
+        <aside class="checkout-box">
+            <h2>ملخص الطلب</h2>
+            <div id="summaryItems"></div>
+
+            <div class="form-group" style="margin-top: 18px;">
+                <label for="couponInput">كود الخصم (جرب TECH10 لخصم 10%)</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="couponInput" placeholder="أدخل كود الخصم">
+                    <button type="button" id="applyCouponBtn" class="login-link" style="white-space: nowrap;">تطبيق</button>
+                </div>
+            </div>
+
+            <div class="total-price" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-color);">
+                <span>الإجمالي النهائي:</span>
+                <span id="summaryTotal" style="color: #10b981;">0 ج.م</span>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>TechStore</h4>
+                    <p>متجر إلكتروني متخصص في الموبايلات واللابتوبات والإكسسوارات التقنية بجودة عالية وتجربة استخدام سريعة.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <a href="index.html">الرئيسية</a>
+                    <a href="orders.html">طلباتي</a>
+                    <a href="admin.html">لوحة الإدارة</a>
+                    <a href="login.html">تسجيل الدخول</a>
+                </div>
+                <div class="footer-col">
+                    <h4>الدعم والمساعدة</h4>
+                    <p>الشحن متاح لجميع المحافظات</p>
+                    <p>كود خصم 10% عند الدفع: TECH10</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 TechStore. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTopBtn" class="scroll-top-btn" title="الصعود للأعلى" type="button">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

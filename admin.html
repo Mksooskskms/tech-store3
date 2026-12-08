@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المنتجات | TechStore</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-bolt"></i> TechStore
+            </a>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-btn" title="تبديل الوضع" type="button">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div id="userArea" class="user-area"></div>
+                <a href="index.html" class="login-link">
+                    <i class="fa-solid fa-arrow-right"></i> الرئيسية
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container admin-page">
+        <div class="admin-top-bar">
+            <div>
+                <h1>لوحة إدارة المنتجات</h1>
+                <p style="color: var(--text-muted);">إضافة منتجات جديدة، تعديل الأسعار، حذف المنتجات، أو استعادة الـ 120 منتج الافتراضيين</p>
+            </div>
+            <button id="resetProductsBtn" class="login-link" type="button">
+                <i class="fa-solid fa-rotate-left"></i> استعادة الـ 120 منتج
+            </button>
+        </div>
+
+        <div class="admin-grid">
+            <section class="checkout-box">
+                <h2>إضافة منتج جديد</h2>
+                <form id="addProductForm">
+                    <div class="form-group">
+                        <label for="prodName">اسم المنتج</label>
+                        <input type="text" id="prodName" placeholder="مثال: Samsung Galaxy S25 Ultra" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodCategory">القسم</label>
+                        <select id="prodCategory">
+                            <option value="phones">موبايلات</option>
+                            <option value="laptops">لابتوبات</option>
+                            <option value="accessories">إكسسوارات</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodPrice">السعر (ج.م)</label>
+                        <input type="number" id="prodPrice" min="1" placeholder="مثال: 25000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodRating">التقييم (اختياري)</label>
+                        <input type="text" id="prodRating" placeholder="4.8">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodImage">رابط الصورة (اختياري)</label>
+                        <input type="url" id="prodImage" placeholder="https://...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodDesc">الوصف</label>
+                        <input type="text" id="prodDesc" placeholder="وصف مختصر للمنتج">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodSpecs">المواصفات (افصل بينها بفاصلة عربية ،)</label>
+                        <input type="text" id="prodSpecs" placeholder="مثال: رام 12 جيجا، تخزين 256 جيجا، بطارية 5000mAh">
+                    </div>
+
+                    <button type="submit" class="add-to-cart" style="padding: 12px;">
+                        <i class="fa-solid fa-plus"></i> إضافة المنتج
+                    </button>
+                </form>
+            </section>
+
+            <section class="checkout-box">
+                <h2>المنتجات الحالية</h2>
+                <div id="adminProductsList" class="admin-prod-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>TechStore</h4>
+                    <p>متجر إلكتروني متخصص في الموبايلات واللابتوبات والإكسسوارات التقنية بجودة عالية وتجربة استخدام سريعة.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <a href="index.html">الرئيسية</a>
+                    <a href="orders.html">طلباتي</a>
+                    <a href="admin.html">لوحة الإدارة</a>
+                    <a href="login.html">تسجيل الدخول</a>
+                </div>
+                <div class="footer-col">
+                    <h4>الدعم والمساعدة</h4>
+                    <p>الشحن متاح لجميع المحافظات</p>
+                    <p>كود خصم 10% عند الدفع: TECH10</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 TechStore. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTopBtn" class="scroll-top-btn" title="الصعود للأعلى" type="button">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

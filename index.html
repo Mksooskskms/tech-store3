@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore | أحدث التقنيات بين يديك</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-bolt"></i> TechStore
+            </a>
+
+            <div class="top-ticker">
+                <i class="fa-solid fa-shield-halved"></i> شحن سريع داخل مصر وضمان معتمد على جميع المنتجات
+            </div>
+
+            <div class="search-box nav-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="ابحث عن موبايل، لابتوب، أو إكسسوار...">
+            </div>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-btn" title="تبديل الوضع" type="button">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button id="wishlistToggle" class="icon-btn" title="المفضلة" type="button">
+                    <i class="fa-solid fa-heart"></i>
+                    <span id="wishlistCount" class="badge">0</span>
+                </button>
+
+                <button id="compareToggle" class="icon-btn" title="مقارنة المنتجات" type="button">
+                    <i class="fa-solid fa-code-compare"></i>
+                    <span id="compareCount" class="badge">0</span>
+                </button>
+
+                <button id="cartToggle" class="icon-btn cart-btn" title="سلة المشتريات" type="button">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cartCount" class="badge">0</span>
+                </button>
+
+                <div id="userArea" class="user-area"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <div class="container hero-inner">
+            <span class="hero-pill">تشكيلة تقنية مختارة بعناية</span>
+            <h1>أحدث التقنيات بين يديك</h1>
+            <p class="hero-subtitle">
+                موبايلات ذكية، لابتوبات للبرمجة والألعاب، وإكسسوارات أصلية بأسعار تنافسية وتجربة تسوق سريعة.
+            </p>
+
+            <div class="flash-box">
+                <div class="flash-label">
+                    <i class="fa-regular fa-clock"></i> عرض الفلاش ينتهي خلال:
+                </div>
+                <div class="flash-timer" id="flashTimer">
+                    <div class="time-unit">
+                        <span id="hoursBox">06</span>
+                        <small>ساعة</small>
+                    </div>
+                    <div class="time-unit">
+                        <span id="minutesBox">42</span>
+                        <small>دقيقة</small>
+                    </div>
+                    <div class="time-unit">
+                        <span id="secondsBox">18</span>
+                        <small>ثانية</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-highlights">
+                <div class="highlight-card">
+                    <div>
+                        <strong>120 منتج</strong>
+                        <span>تشكيلة متنوعة ومحدثة</span>
+                    </div>
+                    <div class="highlight-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                </div>
+
+                <div class="highlight-card">
+                    <div>
+                        <strong>توصيل سريع</strong>
+                        <span>شحن لجميع المحافظات</span>
+                    </div>
+                    <div class="highlight-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                </div>
+
+                <div class="highlight-card">
+                    <div>
+                        <strong>دعم وضمان</strong>
+                        <span>منتجات أصلية وفحص قبل التسليم</span>
+                    </div>
+                    <div class="highlight-icon"><i class="fa-solid fa-shield"></i></div>
+                </div>
+
+                <a href="checkout.html" class="highlight-card highlight-cart">
+                    <div>
+                        <strong>السلة: <span id="heroCartTotal">0 ج.م</span></strong>
+                        <span>إتمام طلب سهل بكود خصم TECH10</span>
+                    </div>
+                    <div class="highlight-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="controls-bar">
+            <div class="filters-row">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-category="all" type="button">الكل</button>
+                    <button class="filter-btn" data-category="phones" type="button">موبايلات</button>
+                    <button class="filter-btn" data-category="laptops" type="button">لابتوبات</button>
+                    <button class="filter-btn" data-category="accessories" type="button">إكسسوارات</button>
+                </div>
+
+                <div class="price-chips">
+                    <button class="price-chip active" data-price="all" type="button">كل الأسعار</button>
+                    <button class="price-chip" data-price="under5000" type="button">أقل من 5,000</button>
+                    <button class="price-chip" data-price="5000to25000" type="button">5,000 - 25,000</button>
+                    <button class="price-chip" data-price="over25000" type="button">أكثر من 25,000</button>
+                </div>
+
+                <select id="sortSelect" class="sort-select" title="ترتيب المنتجات">
+                    <option value="default">الترتيب الافتراضي</option>
+                    <option value="price-asc">السعر: من الأقل للأعلى</option>
+                    <option value="price-desc">السعر: من الأعلى للأقل</option>
+                    <option value="rating-desc">الأعلى تقييماً</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="productsGrid" class="products-grid"></section>
+    </main>
+
+    <!-- القائمة الجانبية للمفضلة -->
+    <div id="wishlistOverlay" class="cart-overlay"></div>
+    <aside id="wishlistSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-heart" style="color:#ef4444;"></i> المفضلة</h3>
+            <button id="closeWishlist" class="close-btn" type="button"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="wishlistItems" class="cart-items"></div>
+    </aside>
+
+    <!-- القائمة الجانبية للسلة -->
+    <div id="cartOverlay" class="cart-overlay"></div>
+    <aside id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <button id="closeCart" class="close-btn" type="button"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="total-price">
+                <span>الإجمالي:</span>
+                <span id="cartTotal">0 ج.م</span>
+            </div>
+            <a href="checkout.html" class="checkout-btn link-btn">إتمام الطلب</a>
+        </div>
+    </aside>
+
+    <!-- نافذة المعاينة السريعة والمقارنة -->
+    <div id="quickViewModal" class="modal-backdrop">
+        <div id="quickViewBody" class="modal-card"></div>
+    </div>
+
+    <div id="compareModal" class="modal-backdrop">
+        <div id="compareBody" class="modal-card"></div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>TechStore</h4>
+                    <p>متجر إلكتروني متخصص في الموبايلات واللابتوبات والإكسسوارات التقنية بجودة عالية وتجربة استخدام سريعة.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <a href="index.html">الرئيسية</a>
+                    <a href="orders.html">طلباتي</a>
+                    <a href="admin.html">لوحة الإدارة</a>
+                    <a href="login.html">تسجيل الدخول</a>
+                </div>
+                <div class="footer-col">
+                    <h4>الدعم والمساعدة</h4>
+                    <p>الشحن متاح لجميع المحافظات</p>
+                    <p>كود خصم 10% عند الدفع: TECH10</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 TechStore. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTopBtn" class="scroll-top-btn" title="الصعود للأعلى" type="button">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div id="toast" class="toast">تمت الإضافة للسلة!</div>
+
+    <script src="script.js"></script>
+    <script>
+        (function initFlashTimer() {
+            const hEl = document.getElementById("hoursBox");
+            const mEl = document.getElementById("minutesBox");
+            const sEl = document.getElementById("secondsBox");
+            if (!hEl || !mEl || !sEl) return;
+
+            let remaining = (6 * 3600) + (42 * 60) + 18;
+            function renderTime() {
+                const hrs = Math.floor(remaining / 3600);
+                const mins = Math.floor((remaining % 3600) / 60);
+                const secs = remaining % 60;
+                hEl.textContent = String(hrs).padStart(2, "0");
+                mEl.textContent = String(mins).padStart(2, "0");
+                sEl.textContent = String(secs).padStart(2, "0");
+            }
+            renderTime();
+            setInterval(() => {
+                remaining = remaining > 0 ? remaining - 1 : (6 * 3600) + (42 * 60) + 18;
+                renderTime();
+            }, 1000);
+        })();
+
+        (function syncHeroTotal() {
+            const heroTotal = document.getElementById("heroCartTotal");
+            const sidebarTotal = document.getElementById("cartTotal");
+            if (!heroTotal || !sidebarTotal) return;
+            const update = () => {
+                heroTotal.textContent = sidebarTotal.textContent || "0 ج.م";
+            };
+            update();
+            const observer = new MutationObserver(update);
+            observer.observe(sidebarTotal, { childList: true, characterData: true, subtree: true });
+        })();
+    </script>
+</body>
+</html>

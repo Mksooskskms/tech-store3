@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلباتي | TechStore</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-bolt"></i> TechStore
+            </a>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="icon-btn" title="تبديل الوضع" type="button">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <div id="userArea" class="user-area"></div>
+                <a href="index.html" class="login-link">
+                    <i class="fa-solid fa-arrow-right"></i> الرئيسية
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container orders-page">
+        <div class="orders-header">
+            <div>
+                <h1>سجل طلباتي</h1>
+                <p>متابعة الطلبات المؤكدة وتفاصيل الشحن والدفع</p>
+            </div>
+            <button id="clearOrdersBtn" class="danger-btn" type="button">
+                <i class="fa-solid fa-trash"></i> مسح السجل
+            </button>
+        </div>
+
+        <div id="ordersList" class="orders-list"></div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>TechStore</h4>
+                    <p>متجر إلكتروني متخصص في الموبايلات واللابتوبات والإكسسوارات التقنية بجودة عالية وتجربة استخدام سريعة.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <a href="index.html">الرئيسية</a>
+                    <a href="orders.html">طلباتي</a>
+                    <a href="admin.html">لوحة الإدارة</a>
+                    <a href="login.html">تسجيل الدخول</a>
+                </div>
+                <div class="footer-col">
+                    <h4>الدعم والمساعدة</h4>
+                    <p>الشحن متاح لجميع المحافظات</p>
+                    <p>كود خصم 10% عند الدفع: TECH10</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 TechStore. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTopBtn" class="scroll-top-btn" title="الصعود للأعلى" type="button">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
